@@ -24,6 +24,8 @@ dev = [
     "myst-nb>=1.4.0",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
     "shibuya>=2026.7.12",
     "sphinx>=9.1.1",
+    "ty>=0.0.114",
 ]

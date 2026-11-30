@@ -1,3 +1,3 @@
-from .io import load_sky_catalog, load_cartesian_catalog
+from .io import load_cartesian_catalog, load_sky_catalog
 
-__all__ = ["load_sky_catalog", "load_cartesian_catalog"]
+__all__ = ["load_cartesian_catalog", "load_sky_catalog"]
