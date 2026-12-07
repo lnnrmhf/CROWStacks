@@ -1,7 +1,7 @@
 import numpy as np
-import pytest
 from astropy.table import Table
-from crowstacks.io import load_cartesian_catalog, load_sky_catalog
+
+from crowstacks.io import load_sky_catalog
 
 
 def test_load_sky_catalog(tmp_path):
