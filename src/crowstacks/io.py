@@ -1,4 +1,3 @@
-
 import numpy as np
 from astropy.table import Table
 
@@ -33,19 +32,30 @@ def load_sky_catalog(
             The error message lists all available column names.
 
     Examples:
+        Create a small example catalog:
+
+        >>> import os, tempfile
+        >>> path = os.path.join(tempfile.mkdtemp(), "catalog.fits")
+        >>> Table(
+        ...     {"RA": [10.0, 20.0], "DEC": [-5.0, 5.0], "Z": [0.1, 0.2]}
+        ... ).write(path)
+
         Load positions only:
 
-        >>> ra, dec, _ = load_sky_catalog("catalog.fits")
+        >>> ra, dec, _ = load_sky_catalog(path)
+        >>> ra.tolist()
+        [10.0, 20.0]
 
         Load positions and redshift:
 
         >>> ra, dec, extras = load_sky_catalog(
-        ...     "catalog.fits",
+        ...     path,
         ...     ra_col="RA",
         ...     dec_col="DEC",
         ...     extra_cols=["Z"]
         ... )
-        >>> redshift = extras["Z"]
+        >>> extras["Z"].tolist()
+        [0.1, 0.2]
     """
 
     table = Table.read(path)
@@ -95,25 +105,39 @@ def load_cartesian_catalog(
         ValueError: If the position array does not have shape (N, 3).
 
     Examples:
+        Create a small example catalog:
+
+        >>> import os, tempfile
+        >>> path = os.path.join(tempfile.mkdtemp(), "catalog.npz")
+        >>> np.savez(
+        ...     path,
+        ...     pos=np.zeros((2, 3)),
+        ...     pos_g=np.ones((2, 3)),
+        ...     v_los=np.array([100.0, -50.0]),
+        ... )
+
         Load positions only:
 
-        >>> pos, _ = load_cartesian_catalog("catalog.npz")
+        >>> pos, _ = load_cartesian_catalog(path)
+        >>> pos.shape
+        (2, 3)
 
         Load positions and line-of-sight velocities:
 
         >>> pos, extras = load_cartesian_catalog(
-        ...     "catalog.npz",
+        ...     path,
         ...     pos_key="pos_g",
         ...     extra_keys=["v_los"]
         ... )
-        >>> v_los = extras["v_los"]
+        >>> extras["v_los"]
+        array([100., -50.])
     """
 
     data = np.load(path)
 
     if pos_key not in data:
         raise KeyError(
-            f"Key '{pos_key}' not found in npz file.Available keys: {list(data.keys())}"
+            f"Key '{pos_key}' not found in npz file. Available keys: {list(data.keys())}"
         )
 
     pos = data[pos_key]
