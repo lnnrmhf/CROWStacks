@@ -1,13 +1,13 @@
+
 import numpy as np
 from astropy.table import Table
-from typing import Any, Optional
 
 
 def load_sky_catalog(
-        path: str, 
-        ra_col: str="RA", 
-        dec_col: str="DEC", 
-        extra_cols: Optional[list[str]]=None
+    path: str,
+    ra_col: str = "RA",
+    dec_col: str = "DEC",
+    extra_cols: list[str] | None = None,
 ) -> tuple[np.ndarray, np.ndarray, dict[str, np.ndarray] | None]:
     """Load a galaxy catalog with sky coordinates from a FITS file.
 
@@ -29,7 +29,7 @@ def load_sky_catalog(
             - **extras** (*dict*) -- Dictionary of additional columns keyed by column name. Empty if ``extra_cols`` is None.
 
     Raises:
-        ValueError: If ``ra_col``, ``dec_col``, or any column in ``extra_cols`` is not found in the file. 
+        ValueError: If ``ra_col``, ``dec_col``, or any column in ``extra_cols`` is not found in the file.
             The error message lists all available column names.
 
     Examples:
@@ -70,10 +70,8 @@ def load_sky_catalog(
 
 
 def load_cartesian_catalog(
-        path: str, 
-        pos_key: str="pos", 
-        extra_keys: Optional[list[str]]=None
-    ) -> tuple[np.ndarray, dict[str, np.ndarray] | None]:
+    path: str, pos_key: str = "pos", extra_keys: list[str] | None = None
+) -> tuple[np.ndarray, dict[str, np.ndarray] | None]:
     """Load a galaxy catalog with Cartesian positions from an npz file.
 
     Reads an npz file and returns galaxy positions as a numpy
